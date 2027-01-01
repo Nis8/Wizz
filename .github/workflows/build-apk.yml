@@ -33,9 +33,21 @@ jobs:
           bash native/android/patch.sh
       - run: npx capacitor-assets generate --android
       - run: npx cap sync android
+      - name: Set app version
+        run: |
+          f=android/app/build.gradle
+          sed -i -E 's/versionCode [0-9]+/versionCode 16969/; s/versionName "[^"]*"/versionName "1.6969"/' $f
+          grep -q 'versionCode 16969' $f && grep -q 'versionName "1.6969"' $f
+      - name: Use the same signing key every time
+        env:
+          KEY: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Add the DEBUG_KEYSTORE_BASE64 secret in repo Settings"; exit 1; fi
+          mkdir -p ~/.android
+          echo "$KEY" | base64 -d > ~/.android/debug.keystore
       - run: chmod +x gradlew && ./gradlew assembleDebug
         working-directory: android
       - uses: actions/upload-artifact@v4
         with:
-          name: wizz-apk
+          name: wizz-1.6969-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

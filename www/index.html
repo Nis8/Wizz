@@ -161,7 +161,7 @@ details.wk{margin-top:0;border-top:1px solid var(--line)}
 .obn{display:flex;gap:10px;margin-top:auto;padding-top:22px}
 .obn .btn{flex:1}.obn .btn.go{background:var(--grad);border-color:transparent;color:var(--dark);font-weight:800;box-shadow:0 10px 28px -8px var(--glow)}
 .sumrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.sumrow:last-child{border:0}.sumrow span{text-align:right}
-.obw{animation:obin .25s ease-out}
+.obw{animation:none}
 @keyframes obin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .dots{display:flex;gap:5px;margin:2px 0 14px}.dots i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.18)}.dots i.on{background:var(--grad);box-shadow:0 0 10px var(--glow)}
 .obw>small{color:var(--soft);font-weight:700;letter-spacing:.3px}
@@ -230,7 +230,7 @@ h1,.sub{text-align:center}
 .ex,.card,.hd,.numc{border-radius:var(--r-card)}
 .ex::before{top:14px;bottom:38px;border-radius:0 4px 4px 0}
 nav{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;overflow:visible;padding:5px;border-radius:var(--r-lg)}
-#whnav{grid-template-columns:repeat(2,1fr)}
+#whnav{grid-template-columns:repeat(3,1fr)}
 nav button,#nx button,#menu,.btn,.mini,.tag,.lk a,.rp{border-radius:var(--r-ctl)}
 .mi,.opt{border-radius:var(--r-lg)}
 #nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:54px;padding:8px 0;font-size:16px;font-weight:800;border-radius:var(--r-sm)}
@@ -581,6 +581,14 @@ h1{text-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75))}
 @media (prefers-reduced-motion:reduce){#rest .fg{transition:none}}
 #top .lg{width:26px;height:auto;flex:none;margin:0 auto 0 2px;display:block;filter:drop-shadow(0 2px 10px var(--glow))}
 .dh{display:flex;align-items:center;gap:10px}.dh img{width:24px;height:auto}
+#wkS.hi{font-size:23px;font-weight:500;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+#wk h1#wkT{margin:12px 0 8px;font-size:clamp(21px,7vw,34px);font-weight:900;letter-spacing:.1em;text-align:center;background:linear-gradient(100deg,hsl(var(--h) 95% 68%),hsl(calc(var(--h) + 58) 96% 68%))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 10px var(--glow));-webkit-text-stroke:1.4px hsl(calc(var(--h) + 29) 95% 68%)}
+#drawer .dh{font-size:30px;font-weight:900;letter-spacing:.1em}
+#drawer .dh b{background:linear-gradient(100deg,hsl(var(--h) 95% 68%),hsl(calc(var(--h) + 58) 96% 68%));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.4px hsl(calc(var(--h) + 29) 95% 68%);filter:drop-shadow(0 0 10px var(--glow))}
+#drawer .wlc{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-size:21px;font-weight:500;overflow-wrap:anywhere}
+#drawer{width:min(70vw,260px);gap:8px;overflow-y:auto}
+#drawer .mi{flex:0 0 auto;min-height:44px;padding:9px 14px;border-radius:13px}
+#drawer .mi b{font-size:14.5px}
 </style></head><body><div class="wrap">
 <div id="top">
 <button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M1 1.5h18M1 7h18M1 12.5h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
@@ -589,8 +597,8 @@ h1{text-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75))}
 </div>
 <section id="wk">
 <h1 id="wkT">WORKOUT TRACKER</h1>
-<div class="sub" id="wkS">Tap a set when you finish it. Progress saves on this device automatically.</div>
-<button id="stp" class="stchip" type="button" hidden></button>
+<div class="sub hi" id="wkS">Welcome</div>
+<div id="tdy" hidden></div>
 <button id="ppchip" class="stchip" type="button" hidden></button>
 <nav id="nav" role="tablist"></nav>
 <main id="main"></main>
@@ -598,9 +606,10 @@ h1{text-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75))}
 </section>
 <section id="wh" hidden>
 <h1>HISTORY</h1>
-<nav id="whnav" role="tablist"><button id="tabHis" role="tab" aria-selected="true">Workouts</button><button id="tabCal2" role="tab" aria-selected="false">Streak &amp; calendar</button></nav>
+<nav id="whnav" role="tablist"><button id="tabHis" role="tab" aria-selected="true">Workouts</button><button id="tabCal2" role="tab" aria-selected="false">Streak &amp; calendar</button><button id="tabSteps" role="tab" aria-selected="false">Steps</button></nav>
 <div id="whBody"></div>
 <div id="calView" hidden></div>
+<div id="stepView" hidden></div>
 </section>
 <section id="dh" hidden>
 <h1>DIET HISTORY</h1>
@@ -627,6 +636,9 @@ h1{text-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75))}
 <div class="card"><h3>Rest timer</h3>
 <p>After each set a small countdown circle starts. Tap the circle to change the time with minus and plus.</p>
 <div class="row"><button class="btn" id="stRest">Rest timer: On</button></div></div>
+<div class="card"><h3>Walk tracking</h3>
+<p>Counts your steps and adds walking calories. Turn it off to stop counting. Steps already logged stay.</p>
+<div class="row"><button class="btn" id="stWalk">Walk tracking: On</button></div></div>
 <div class="card"><h3>App tour</h3>
 <p>Walk through every screen of the app again, step by step.</p>
 <div class="row"><button class="btn" id="stTour">Start app tour</button></div></div>
@@ -659,13 +671,13 @@ h1{text-shadow:none!important;filter:drop-shadow(0 2px 8px rgba(0,0,0,.75))}
 <div id="scrim"></div>
 <aside id="drawer" aria-label="Menu" aria-hidden="true">
 <div class="wlc" id="wlc"></div>
-<div class="dh"><img src="icons/logo-mark.svg" alt="" width="24" height="30" aria-hidden="true">MENU</div>
-<button class="mi on" data-v="wk" aria-current="page"><b>Wizz</b><small>Sets, weights, diet and guide</small></button>
-<button class="mi" data-v="wh"><b>Workout history</b><small>Past workouts, streak and calendar</small></button>
-<button class="mi" data-v="dh"><b>Diet history</b><small>Calories, deficit, graphs and weight trend</small></button>
-<button class="mi" data-v="pp"><b>Progress photos</b><small>Daily photo and transformation video</small></button>
-<button class="mi" data-v="ab"><b>About me</b><small>Your details, BMI and body stats</small></button>
-<button class="mi" data-v="st" style="margin-top:auto"><b>Settings</b><small>Backup, import and export</small></button>
+<div class="dh"><img src="icons/logo-mark.svg" alt="" width="24" height="30" aria-hidden="true"><b>MENU</b></div>
+<button class="mi on" data-v="wk" aria-current="page"><b>Wizz</b></button>
+<button class="mi" data-v="wh"><b>Workout history</b></button>
+<button class="mi" data-v="dh"><b>Diet history</b></button>
+<button class="mi" data-v="pp"><b>Progress photos</b></button>
+<button class="mi" data-v="ab"><b>About me</b></button>
+<button class="mi" data-v="st" style="margin-top:auto"><b>Settings</b></button>
 </aside>
 <script>
 window.HUES=[322,268,205,160,38,222,352,125,190];
@@ -735,12 +747,14 @@ window.H=function(h){document.documentElement.style.setProperty("--h",h)};
   function sub(t){
     subTab=t;
     $('tabHis').setAttribute('aria-selected',t==='his');$('tabCal2').setAttribute('aria-selected',t==='cal');
-    $('whBody').hidden=t!=='his';$('calView').hidden=t!=='cal';
+    $('whBody').hidden=t!=='his';$('calView').hidden=t!=='cal';$('stepView').hidden=t!=='steps';$('tabSteps').setAttribute('aria-selected',t==='steps');
     if(t==='his')renderHis($('whBody'));
+    else if(t==='steps'){if(window.ST){ST.sync();ST.view($('stepView'))}}
     else{view=new Date(today.getFullYear(),today.getMonth(),1);renderCal()}
   }
   $('tabHis').onclick=function(){sub('his')};
   $('tabCal2').onclick=function(){sub('cal')};
+  $('tabSteps').onclick=function(){sub('steps')};
   $('calView').onclick=function(e){
     var m=e.target.closest('[data-m]');
     if(m){view=new Date(view.getFullYear(),view.getMonth()+ +m.dataset.m,1);renderCal();return}
@@ -887,8 +901,8 @@ function sim(m,I,goal,maxD,keep){var F=m.F0,L=m.L0,G=m.G0,C=10.4*1800/9400,pts=k
 for(var d=1;d<=maxD;d++){bw=F+L+G*3.7;var dG=(.5*I-m.kG*G*G)/4180,A=m.K+3.2*F+22*L+m.dl*bw+.1*I+.14*(I-m.IB),p=C/(C+F),k=(1-p)*180/9400+p*230/1800,eff=(I-A-4180*dG)/(1+k);
 F+=(1-p)*eff/9400;L+=p*eff/1800;G+=dG;prev=bw;bw=F+L+G*3.7;
 if(keep&&d%7===0)pts.push(bw);
-if(bw<=goal){var fr=(prev-goal)/(prev-bw);if(keep)pts.push(goal);return{days:d-1+fr,pts:pts}}
-if(d>400&&prev-bw<1e-5)return null}
+var up=goal>m.p.w;if(up?bw>=goal:bw<=goal){var fr=(prev-goal)/(prev-bw);if(keep)pts.push(goal);return{days:d-1+fr,pts:pts}}
+if(d>400&&(up?bw-prev:prev-bw)<1e-5)return null}
 return null}
 window.HM={init:init,sim:sim,rmr:rmr};
 })();
@@ -1040,6 +1054,7 @@ else{rest.push(i);t="Rest day";it=[["Recovery walk / stretching",0,"Optional","F
 days.push(["Day "+(i+1),t,"var(--hd)",it])});
 var mx=0,rr=0;for(var q=0;q<14;q++){if(rest.indexOf(q%7)>-1){rr++;if(rr>mx)mx=rr}else rr=0}
 var bmr=10*w+6.25*h-5*age+(sx=="m"?5:sx=="f"?-161:-78),td=Math.round(bmr*(+a.pal>=1.2&&+a.pal<=2.5?+a.pal:[0,0,0,1.35,1.4,1.45,1.5][N])/50)*50,dl={bulk:250,lean:-300,loss:-500,str:50,end:0,cal:0,mob:0}[G];
+if(a.wd)dl=a.wd=="down"?(G=="loss"?-500:-300):a.wd=="up"?(G=="bulk"?250:300):0;
 if(age<18&&dl<-250)dl=-250;
 var rk=Math.max(Math.round((td+dl)/50)*50,sx=="f"?1200:1500),kc=(a.kcal>=800&&a.kcal<=6000)?Math.round(a.kcal):rk,ef=kc-td,pk={bulk:1.8,lean:2,loss:2,str:1.8,end:1.5,cal:1.8,mob:1.4}[G],p=Math.round(w*pk/5)*5,fat=Math.round(kc*.25/9/5)*5,cb=Math.max(0,Math.round((kc-p*4-fat*9)/4/5)*5);
 function fm(n){return n.toLocaleString("en-US")}
@@ -1047,8 +1062,9 @@ var tg=[[fm(kc-50)+"-"+fm(kc+50),"calories / day"],[(p-10)+"-"+(p+10)+" g","prot
 if(a.nocal)tg=[[(p-10)+"-"+(p+10)+" g","protein / day"]];
 var dt={v:["250 ml milk + oats or 2 rotis + a handful of nuts","100 g paneer or soya chunks","150 g paneer or tofu, or 1 cup dal, + vegetables"],e:["250 ml milk + 3 whole eggs + oats or 2 rotis","2-3 eggs","3 eggs or 150 g paneer + vegetables"],n:["250 ml milk + 3 whole eggs + oats or 2 rotis","2-3 eggs or 150 g chicken","150-200 g chicken (cooked) + vegetables"]}[a.diet]||[];
 var ml=[["Pre-workout","Black coffee or tea + 1-2 bananas"],["Breakfast",dt[0]],["Lunch","Rice/rotis + dal + vegetables + 100 g curd + "+dt[1]],["Post-workout snack","1 scoop whey (or 100 g paneer / 1 cup roasted chana) + a fruit"],["Dinner","1-2 rotis or 1/2 cup rice + "+dt[2]],["Walks after meals","10-15 min after each meal"],["Sleep 7-9 hours","Tonight"]];
-var adj=(G=="loss"||G=="lean")?["Weigh yourself 3 mornings a week and use the weekly average. Measure waist weekly, photo every 2 weeks.","Losing 0.25-0.8 kg a week: change nothing.","Losing under 0.25 kg a week for 3 weeks: cut about 150 kcal.","Losing over 1 kg a week or lifts dropping: add about 150-200 kcal."]
-:G=="bulk"?["Weigh yourself 3 mornings a week and use the weekly average. Measure waist weekly, photo every 2 weeks.","Gaining 0.25-0.5 kg a week: change nothing.","Gaining under 0.1 kg a week for 3 weeks: add about 150 kcal.","Gaining over 0.7 kg a week or waist growing fast: cut about 150 kcal."]
+var AG=a.wd?(a.wd=="down"?"loss":a.wd=="up"?"bulk":""):G;
+var adj=(AG=="loss"||AG=="lean")?["Weigh yourself 3 mornings a week and use the weekly average. Measure waist weekly, photo every 2 weeks.","Losing 0.25-0.8 kg a week: change nothing.","Losing under 0.25 kg a week for 3 weeks: cut about 150 kcal.","Losing over 1 kg a week or lifts dropping: add about 150-200 kcal."]
+:AG=="bulk"?["Weigh yourself 3 mornings a week and use the weekly average. Measure waist weekly, photo every 2 weeks.","Gaining 0.25-0.5 kg a week: change nothing.","Gaining under 0.1 kg a week for 3 weeks: add about 150 kcal.","Gaining over 0.7 kg a week or waist growing fast: cut about 150 kcal."]
 :["Weigh yourself 3 mornings a week and use the weekly average.","Weight steady and energy good: change nothing.","Tired, or lifts and runs getting worse for 2 weeks: add about 150-200 kcal and check sleep.","Gaining fat you do not want: cut about 150 kcal."];
 if(a.nocal)adj=adj.map(function(t){return t.replace(/cut about 150 kcal/,"eat a little less").replace(/add about 150-200 kcal and check sleep/,"eat a little more and check sleep").replace(/add about 150-200 kcal/,"eat a little more").replace(/add about 150 kcal/,"eat a little more")});
 var drop=(G=="lean"||G=="bulk")&&!beg&&eq!="b",ee={g:"full gym",d:"dumbbells at home",b:"bodyweight only"}[eq];
@@ -1065,6 +1081,7 @@ return {rk:rk,td:td,days:days,rest:rest,allow:Math.min(3,Math.max(1,mx)),tg:tg,m
 dnote:a.nocal?"Calorie tracking is off. Your protein target is about "+p+" g a day. You can turn on a calorie limit any time in the food diary.":"Estimates for "+w+" kg, "+h+" cm, age "+age+": "+(ef<-50?"a deficit of about "+(-ef)+" kcal for steady fat loss while keeping muscle.":ef>50?"a surplus of about "+ef+" kcal to support muscle gain.":"calories close to maintenance for your goal."),
 water:Math.max(8,Math.min(14,Math.round(w*.14)))}}
 function cleanName(t){return String(t||"").replace(/[<>&"'`\\]/g,"").replace(/\s+/g," ").trim().slice(0,24)}
+function dirOf(a){return a.wd||(a.goal=="loss"||a.goal=="lean"?"down":a.goal=="bulk"?"up":"keep")}
 function wlcN(){return(window.S&&S.profile&&S.profile.name)||""}
 function wlcP(){var n=wlcN();return n?"Welcome, "+n+". ":""}
 function paintName(){var e=document.getElementById("wlc");if(e)e.textContent=wlcN()?"Welcome, "+wlcN():"Welcome"}
@@ -1083,7 +1100,8 @@ var Q=[
 {k:"days",q:"How many days a week can you train?",t:"o",o:[[3,"3 days","Full body, more recovery"],[4,"4 days","Upper and lower body"],[5,"5 days","Push, pull and legs split"],[6,"6 days","Push, pull and legs twice"]]},
 {k:"eq",q:"Where will you train?",t:"o",f:function(a){return !(a.goal=="spec"&&a.focus=="cal")},o:[["g","Full gym","Machines, cables, dumbbells","\uD83C\uDFCB\uFE0F"],["d","Home with dumbbells","","\uD83C\uDFE0"],["b","No equipment","Bodyweight only","\uD83D\uDE4C"]]},
 {k:"pal",q:"How active are you day to day?",t:"o",o:[[1.4,"Sedentary","Desk job, little exercise","\uD83E\uDDD1\u200D\uD83D\uDCBB"],[1.6,"Lightly active","Light exercise 1 to 3 days a week","\uD83D\uDEB6"],[1.8,"Moderately active","Exercise 3 to 5 days a week","\uD83C\uDFC3"],[2,"Very active","Hard exercise 6 to 7 days a week","\uD83D\uDEB4"],[2.3,"Extremely active","Hard daily exercise and a physical job","\uD83D\uDD25"]]},
-{k:"gw",q:"What is your goal weight?",t:"n",u:"kg",a:30,b:250,d:65,s:.5,f:function(a){return a.goal=="lean"||a.goal=="loss"},dd:function(a){return Math.max(30,Math.round((a.w-Math.max(3,a.w*.1))*2)/2)},chk:function(a,x){return x>=a.w?"Goal weight must be lower than your current weight ("+a.w+" kg).":""},hint:function(x){return Math.round(x*2.2046)+" lb"}},
+{k:"wd",q:"Do you want to lose or gain weight?",t:"o",o:[["down","Lose weight","Goal weight below your current weight","\u2B07\uFE0F"],["up","Gain weight","Goal weight above your current weight","\u2B06\uFE0F"],["keep","Stay the same","Keep your current weight","\u2696\uFE0F"]]},
+{k:"gw",q:"What is your goal weight?",t:"n",u:"kg",a:30,b:250,d:65,s:.5,f:function(a){return a.wd=="down"||a.wd=="up"},dd:function(a){var g=Math.max(3,a.w*.1);return Math.min(250,Math.max(30,Math.round((a.wd=="up"?a.w+g:a.w-g)*2)/2))},chk:function(a,x){return a.wd=="up"?(x<=a.w?"To gain weight, pick a goal above your current weight ("+a.w+" kg).":""):(x>=a.w?"To lose weight, pick a goal below your current weight ("+a.w+" kg).":"")},hint:function(x){return Math.round(x*2.2046)+" lb"}},
 {k:"kcal",q:"How many calories do you want to eat each day?",t:"k"},
 {k:"diet",q:"What do you eat?",t:"o",o:[["v","Vegetarian","","\uD83E\uDD57"],["e","Vegetarian + eggs","","\uD83E\uDD5A"],["n","Non-vegetarian","","\uD83C\uDF57"]]}];
 var OB={i:0,a:{}};
@@ -1103,7 +1121,7 @@ h=top+'<small>Step '+(i+1)+' of '+n+'</small><h2>'+q.q+'</h2><p class="sub2">'+(
 if(q.t=="k"){var P0=mk(Object.assign({},OB.a,{kcal:0})),f0=function(n){return n.toLocaleString("en-US")},df=P0.rk-P0.td,why=df<-50?"To lose fat, eat about "+f0(-df)+" kcal less than you burn":df>50?"To build muscle, eat about "+f0(df)+" kcal more than you burn":"Eat about the same as you burn";
 h+='<p class="sub2">Your calorie limit is how much food energy you aim to eat in one day. Food adds calories and your body uses them up.</p><div class="card"><h3>How we worked it out</h3><div class="sumrow"><b>You burn</b><span>about '+f0(P0.td)+' kcal a day</span></div><div class="sumrow"><b>Your goal</b><span>'+why+'</span></div><div class="sumrow"><b>Recommended</b><span>'+f0(P0.rk)+' kcal a day</span></div><p><small>Based on your age, gender, height, weight, activity, goal and training days. You can change it any time in the Diet tab.</small></p></div><div id="kdw"></div><div class="opts"><button class="opt" id="kcr"><span><b>Use recommended: '+f0(P0.rk)+' kcal</b><small>Best choice if you are not sure</small></span></button></div><p class="sub2">Or type your own number:</p><div class="numc"><div class="numd"><input id="kci" type="number" inputmode="numeric" min="800" max="6000" step="50" value="'+(OB.a.kcal||P0.rk)+'" aria-label="My calories per day"><span>kcal a day</span></div></div><div class="er" id="oberr" role="alert"></div><p class="sub2">Most people eat between 1,200 and 4,000 kcal a day. Under 1,200 is usually too low, so talk to a doctor first.</p>'}
 else if(q.t=="s"){h+='<div class="numc"><div class="numd"><input id="obi" type="text" maxlength="24" autocomplete="given-name" autocapitalize="words" placeholder="Your name" value="'+(v||"")+'" aria-label="Your name" style="font-size:28px;width:100%;text-align:left"></div></div><div class="er" id="oberr" role="alert"></div><p class="sub2">Used to greet you in the app. It stays on this device.</p>'}
-else if(q.t=="n"){var x0=v||(q.dd?q.dd(OB.a):q.d),at='min="'+q.a+'" max="'+q.b+'" step="'+q.s+'" value="'+x0+'"';
+else if(q.t=="n"){var x0=(v&&!(q.chk&&q.chk(OB.a,v)))?v:(q.dd?q.dd(OB.a):q.d),at='min="'+q.a+'" max="'+q.b+'" step="'+q.s+'" value="'+x0+'"';
 h+='<div class="numc"><div class="numd"><input id="obi" type="number" inputmode="decimal" '+at+' aria-label="'+q.q+'"><span>'+q.u+'</span></div><div class="hint" id="obh">&nbsp;</div>'+
 '<div class="stp"><button class="stb" id="obm" aria-label="Decrease">&minus;</button><input type="range" id="obr" '+at+' aria-label="'+q.q+' slider"><button class="stb" id="obp" aria-label="Increase">+</button></div>'+
 '<div class="rng"><span>'+q.a+'</span><span>'+q.b+'</span></div></div><div class="er" id="oberr" role="alert"></div>'}
@@ -1123,16 +1141,17 @@ $("obm").onclick=function(){setv((parseFloat(inp.value)||q.d)-q.s)};$("obp").onc
 hint();
 var go=function(){var x=parseFloat(inp.value);if(!(x>=q.a&&x<=q.b)){$("oberr").textContent="Enter a value between "+q.a+" and "+q.b+" "+q.u+".";return}if(q.chk){var cm=q.chk(OB.a,x);if(cm){$("oberr").textContent=cm;return}}OB.a[q.k]=x;OB.i++;obRender()};
 $("obnx").onclick=go;inp.onkeydown=function(e){if(e.key=="Enter")go()}}
-else[].forEach.call(b.querySelectorAll(".opt"),function(o){o.onclick=function(){OB.a[q.k]=q.k=="days"?+o.dataset.v:o.dataset.v;OB.i++;obRender()}})}
+else[].forEach.call(b.querySelectorAll(".opt"),function(o){o.onclick=function(){OB.a[q.k]=q.k=="days"?+o.dataset.v:o.dataset.v;if(OB.a.wd=="keep")delete OB.a.gw;OB.i++;obRender()}})}
 function kdraw(P0){
-var $=function(x){return document.getElementById(x)},a=OB.a,box=$("kdw"),gw=+a.gw,w=+a.w;if(!box||!window.HM||a.goal=="bulk"||!(gw>0&&gw<w)){if(box)box.innerHTML="";return}
+var $=function(x){return document.getElementById(x)},a=OB.a,box=$("kdw"),gw=+a.gw,w=+a.w;var up=a.wd=="up";if(!box||!window.HM||a.wd=="keep"||!(gw>0&&(up?gw>w:gw<w))){if(box)box.innerHTML="";return}
 var sx=a.sex,R0=HM.rmr(sx,+a.age,+a.h,w),pal=(+a.pal>=1.2&&+a.pal<=2.5)?+a.pal:P0.td/R0,M=HM.init({sex:sx,age:+a.age,h:+a.h,w:w,pal:pal}),MG=HM.init({sex:sx,age:+a.age,h:+a.h,w:gw,pal:pal});
 var mn=sx=="f"?1200:1500,top=Math.floor(M.IB/100)*100;if(top>=M.IB)top-=100;
-var rows=[];for(var I=top;I>=mn;I-=100){var r=HM.sim(M,I,gw,3650,false);if(r)rows.push({I:I,d:r.days})}
+var rows=[],add=function(I){var r=HM.sim(M,I,gw,3650,false);if(r)rows.push({I:I,d:r.days})};
+if(up){for(var I=(Math.floor(M.IB/100)+1)*100;I<=M.IB+1000&&I<=6000;I+=100)add(I)}else{for(var I=top;I>=mn;I-=100)add(I)}
 var F0=function(n){return Math.round(n).toLocaleString("en-US")},F1=function(n){return (Math.round(n*10)/10).toLocaleString("en-US")};
 function tm(d){return d<14?Math.max(1,Math.round(d))+" days":d/7<26?Math.round(d/7)+" weeks":F1(d/30.44)+" months"}
 var bmiG=gw/Math.pow(+a.h/100,2);
-if(!rows.length){box.innerHTML='<div class="card"><h3>Time to your goal</h3><p>Your maintenance calories are close to the minimum of '+F0(mn)+' kcal a day, or your goal takes more than 10 years. Please speak to a health professional about a plan.</p></div>';return}
+if(!rows.length){box.innerHTML='<div class="card"><h3>Time to your goal</h3><p>No safe daily intake in this range reaches that weight within 10 years. Please speak to a health professional about a plan.</p></div>';return}
 var want=a.kcal>=800?a.kcal:P0.rk,sel=rows[0].I,bd=1e9;rows.forEach(function(r){var d=Math.abs(r.I-want);if(d<bd){bd=d;sel=r.I}});
 function paint(){
 var cur=rows.filter(function(r){return r.I===sel})[0],sm=HM.sim(M,cur.I,gw,3650,true),pts=sm.pts,mx=Math.max.apply(null,pts),mi=Math.min.apply(null,pts),W=320,H=150,pl=40,pb=22,pt=10,pr=8,n=pts.length-1||1;
@@ -1141,12 +1160,13 @@ var path=pts.map(function(v,i){return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFix
 var fin=new Date(Date.now()+sm.days*864e5).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}),K=cur.I;
 function gr(lo,hi,k){return F0(K*lo/k)+" to "+F0(K*hi/k)+" g"}
 var h='<div class="card"><h3>Your energy needs</h3><div class="tg"><div><b>'+F0(M.R0)+'</b><span>RMR now, kcal</span></div><div><b>'+F0(M.IB)+'</b><span>TDEE now, kcal</span></div><div><b>'+F0(MG.R0)+'</b><span>RMR at goal, kcal</span></div><div><b>'+F0(MG.IB)+'</b><span>TDEE at goal, kcal</span></div></div><p><small>RMR is what you burn at rest. TDEE is what you burn in a day with activity. Eating your TDEE keeps your weight the same.</small></p></div>';
+if(up&&bmiG>=25)h+='<div class="card alert"><h3>Goal weight is high</h3><p>'+F1(gw)+' kg gives a BMI of '+F1(bmiG)+', above the healthy range (under 25). BMI cannot tell muscle from fat, so check with a health professional if unsure.</p></div>';
 if(bmiG<18.5)h+='<div class="card alert"><h3>Goal weight is very low</h3><p>'+F1(gw)+' kg gives a BMI of '+F1(bmiG)+', below the healthy range (18.5 and up). Please check with a health professional.</p></div>';
-h+='<div class="card"><h3>Calories and time to goal</h3><p><small>'+F1(w-gw)+' kg ('+F0((w-gw)*2.2046)+' lb) to lose. Tap a row to choose that intake.</small></p><div class="cdr cdh"><span>Calories a day</span><span>Deficit</span><span>Time</span><span>Per week</span></div>';
-rows.forEach(function(r){h+='<button type="button" class="cdr" data-i="'+r.I+'" aria-pressed="'+(r.I===sel)+'"><span><b>'+F0(r.I)+'</b></span><span>'+F0(M.IB-r.I)+'</span><span><b>'+tm(r.d)+'</b></span><span>'+F1((w-gw)/(r.d/7))+' kg</span></button>'});
-h+='<p><small>Steps of 100 kcal below your maintenance. Intakes that take over 10 years or never reach your goal are left out. The minimum shown is '+F0(mn)+' kcal for '+(sx=="f"?"women":"men and others")+'. Go lower only under a health professional\'s care.</small></p></div>';
-h+='<div class="card"><h3>At '+F0(K)+' kcal a day</h3><p>You reach '+F1(gw)+' kg in about <b>'+tm(sm.days)+'</b>, around '+fin+'.</p><svg viewBox="0 0 '+W+' '+H+'" class="cdsvg" role="img" aria-label="Weight over time"><line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gw).toFixed(1)+'" y2="'+Y(gw).toFixed(1)+'" class="gl"/><path d="'+path+'" class="ln"/><text x="'+(pl-4)+'" y="'+(pt+4)+'" text-anchor="end">'+Math.round(mx)+'</text><text x="'+(pl-4)+'" y="'+(H-pb+4)+'" text-anchor="end">'+Math.round(mi)+'</text><text x="'+pl+'" y="'+(H-5)+'">0</text><text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end">'+Math.round(sm.days/7)+' weeks</text></svg><p><small>Weight in kg. Loss slows over time because your body burns fewer calories as it gets lighter, so this is longer than the old 3,500 calories per pound rule says.</small></p></div>';
-h+='<div class="card"><h3>Macros at '+F0(K)+' kcal</h3><div class="cdr cdh m3"><span>Nutrient</span><span>Share of calories</span><span>Grams a day</span></div><div class="cdr m3"><span><b>Protein</b></span><span>10 to 35%</span><span>'+gr(.1,.35,4)+'</span></div><div class="cdr m3"><span><b>Carbs</b></span><span>45 to 65%</span><span>'+gr(.45,.65,4)+'</span></div><div class="cdr m3"><span><b>Fat</b></span><span>20 to 35%</span><span>'+gr(.2,.35,9)+'</span></div><p><small>Ranges follow the Institute of Medicine guidelines. Aim for the higher end of protein while losing weight to keep muscle.</small></p></div>';
+h+='<div class="card"><h3>Calories and time to goal</h3><p><small>'+F1(Math.abs(w-gw))+' kg ('+F0(Math.abs(w-gw)*2.2046)+' lb) to '+(up?'gain':'lose')+'. Tap a row to choose that intake.</small></p><div class="cdr cdh"><span>Calories a day</span><span>'+(up?'Surplus':'Deficit')+'</span><span>Time</span><span>Per week</span></div>';
+rows.forEach(function(r){h+='<button type="button" class="cdr" data-i="'+r.I+'" aria-pressed="'+(r.I===sel)+'"><span><b>'+F0(r.I)+'</b></span><span>'+F0(Math.abs(M.IB-r.I))+'</span><span><b>'+tm(r.d)+'</b></span><span>'+F1(Math.abs(w-gw)/(r.d/7))+' kg</span></button>'});
+h+='<p><small>Steps of 100 kcal '+(up?'above':'below')+' your maintenance. Intakes that take over 10 years or never reach your goal are left out. '+(up?'A slower gain usually means less of it is fat.':'The minimum shown is '+F0(mn)+' kcal for '+(sx=="f"?"women":"men and others")+'. Go lower only under a health professional\'s care.')+'</small></p></div>';
+h+='<div class="card"><h3>At '+F0(K)+' kcal a day</h3><p>You reach '+F1(gw)+' kg in about <b>'+tm(sm.days)+'</b>, around '+fin+'.</p><svg viewBox="0 0 '+W+' '+H+'" class="cdsvg" role="img" aria-label="Weight over time"><line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(gw).toFixed(1)+'" y2="'+Y(gw).toFixed(1)+'" class="gl"/><path d="'+path+'" class="ln"/><text x="'+(pl-4)+'" y="'+(pt+4)+'" text-anchor="end">'+Math.round(mx)+'</text><text x="'+(pl-4)+'" y="'+(H-pb+4)+'" text-anchor="end">'+Math.round(mi)+'</text><text x="'+pl+'" y="'+(H-5)+'">0</text><text x="'+(W-pr)+'" y="'+(H-5)+'" text-anchor="end">'+Math.round(sm.days/7)+' weeks</text></svg><p><small>Weight in kg. '+(up?'Gain slows over time because a heavier body burns more calories.':'Loss slows over time because your body burns fewer calories as it gets lighter, so this is longer than the old 3,500 calories per pound rule says.')+'</small></p></div>';
+h+='<div class="card"><h3>Macros at '+F0(K)+' kcal</h3><div class="cdr cdh m3"><span>Nutrient</span><span>Share of calories</span><span>Grams a day</span></div><div class="cdr m3"><span><b>Protein</b></span><span>10 to 35%</span><span>'+gr(.1,.35,4)+'</span></div><div class="cdr m3"><span><b>Carbs</b></span><span>45 to 65%</span><span>'+gr(.45,.65,4)+'</span></div><div class="cdr m3"><span><b>Fat</b></span><span>20 to 35%</span><span>'+gr(.2,.35,9)+'</span></div><p><small>Ranges follow the Institute of Medicine guidelines. '+(up?'Enough protein and strength training help the added weight be muscle.':'Aim for the higher end of protein while losing weight to keep muscle.')+'</small></p></div>';
 box.innerHTML=h;
 [].forEach.call(box.querySelectorAll("button.cdr"),function(b){b.onclick=function(){sel=+b.dataset.i;a.kcal=sel;var ki=$("kci");if(ki)ki.value=sel;var y=window.scrollY;paint();var r=$("ob");if(window.__flyList)window.__flyList([].slice.call(box.querySelectorAll(".card")).slice(2),0,0)}})}
 var k0=$("kci");if(k0&&!(a.kcal>=800)){}
@@ -1198,9 +1218,9 @@ var t=CT.today();
 if(Object.keys(S).some(function(k){var o=S[k];return o&&o.s&&o.s.some(function(on,q){return on&&o.d&&o.d[q]>=t})}))return false;
 Object.keys(S).forEach(function(k){if(S[k]&&S[k].s){S[k].s=[];S[k].d=[]}});save();return true}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&weekReset())render()});
-function render(){if(!D.length)return;weekReset();paintName();nv();nav.style.display=tab>=7?"none":"";var T0=document.getElementById("wkT"),S0=document.getElementById("wkS");if(T0&&S0){T0.textContent=tab==7?"DIET":tab==8?"GUIDE":"WORKOUT TRACKER";S0.textContent=tab==7?"Log your meals and track calories, macros and water.":tab==8?"How to use every part of the app, plus cautions.":wlcP()+"Tap a set when you finish it. Progress saves on this device automatically."}H(HUES[tab<7?tab:LD]||268);main.innerHTML="";
+function render(){if(!D.length)return;weekReset();paintName();nv();nav.style.display=tab>=7?"none":"";var T0=document.getElementById("wkT"),S0=document.getElementById("wkS");if(T0&&S0){T0.textContent=tab==7?"DIET":tab==8?"GUIDE":"WORKOUT TRACKER";S0.classList.toggle("hi",tab<7);S0.textContent=tab==7?"Log your meals and track calories, macros and water.":tab==8?"How to use every part of the app, plus cautions.":(wlcN()?"Welcome, "+wlcN():"Welcome")}H(HUES[tab<7?tab:LD]||268);main.innerHTML="";
 var sel=document.querySelector("#nav [aria-selected=true]"),nd0=nav;if(sel)nd0.scrollLeft=sel.offsetLeft-nd0.clientWidth/2+sel.clientWidth/2;
-if(tab<7)day(tab);else if(tab==7)diet();else safety();window.scrollTo(0,0)}
+if(tab<7){if(window.AEX)AEX.sync();if(window.ST)ST.sync();day(tab);if(window.FD)FD.todayEx(main)}else if(tab==7)diet();else safety();if(window.FD)FD.paintToday();window.scrollTo(0,0)}
 var ALT={
 "90/90 Hip Switch":["Seated Butterfly Stretch","Frog Stretch","Pigeon Pose"],
 "Backpack Curl":["Bicep Curl","Towel Isometric Curl","Resistance Band Curl"],
@@ -1366,8 +1386,10 @@ var HOW=[
 "On every entry, the minus and plus buttons change the servings by half a serving and the cross removes it.",
 "<b>Copy yesterday's food</b> fills today with what you ate yesterday.",
 "<b>Save meal</b> and <b>Save recipe</b> store what you just logged so you can add it again in one tap. Favorites are kept for quick access too.",
-"The <b>Steps</b> card counts your steps and adds the calories they burn to the <b>Exercise</b> card, so they count in your calories left and in Diet history. In the Android app it keeps counting in the background with the app closed (it starts by itself the first time you open the app, just allow Physical activity). In a browser it only counts while the page is open. You can also type the steps for a day, set a step goal, or tap the cross on the steps line in Exercise to leave steps out for that day. If you also ticked a long walk or treadmill session as a workout, those minutes overlap a little with your steps.",
-"The <b>Exercise</b> card fills in by itself with a rough estimate of the calories your workout burned, worked out from the sets you tick, your weight and the exercise type (about 5 to 8 kcal a minute for lifting). It is an estimate. Tap the cross to remove it, and add walks or sports yourself. It also counts in your Diet history. The same card logs calories you burned elsewhere. The <b>Weight</b> card logs your weight and draws your trend. A newer weight also updates About me.",
+"The top of the Workout screen shows today's <b>calories eaten</b>, <b>calories burned</b> and <b>steps</b>.",
+"The <b>Extra exercise</b> card on the Workout screen fills in with an estimate for your ticked sets and your steps. Add walks or sports there yourself, or tap the cross to remove a line.",
+"Your step chart, step goal and manual step entry are in <b>Workout history</b>, under <b>Steps</b>. The Android app counts in the background; a browser only counts while the page is open.",
+"Log your weight in <b>About me</b>. The app reminds you every 3 days with a dot on the menu.",
 "<b>Last 7 days</b> summarises your week, and <b>Notes for this day</b> is a place to write how eating went.",
 "Below the diary: tap a glass in <b>Water</b> for each 250 ml you drink, check your <b>Daily targets</b>, and read the daily habits and tips for adjusting your plan."]],
 ["Your motivation heart",[
@@ -1475,79 +1497,8 @@ document.addEventListener("input",function(e){if(e.target.type==="range")pv(e.ta
 document.addEventListener("click",function(){setTimeout(all,0)});
 new MutationObserver(all).observe(document.body,{childList:true,subtree:true});all()})();
 </script>
-<script>
-(function(){
-var sc=document.createElement("div");sc.id="scene";sc.setAttribute("aria-hidden","true");
-function cube(c){return '<div class="obj '+c+'"><i class="face f1"></i><i class="face f2"></i><i class="face f3"></i><i class="face f4"></i><i class="face f5"></i><i class="face f6"></i></div>'}
-var SV=window.__SV={'db': '<svg viewBox="0 0 200 80"><rect x="6" y="14" width="32" height="52" rx="8"/><rect x="38" y="24" width="14" height="32" rx="3"/><rect x="52" y="34" width="96" height="12" rx="4"/><rect x="148" y="24" width="14" height="32" rx="3"/><rect x="162" y="14" width="32" height="52" rx="8"/></svg>', 'bb': '<svg viewBox="0 0 420 120"><rect x="2" y="56" width="416" height="8" rx="3"/><rect x="30" y="50" width="8" height="20" rx="2"/><rect x="382" y="50" width="8" height="20" rx="2"/><rect x="40" y="8" width="16" height="104" rx="5"/><rect x="58" y="18" width="14" height="84" rx="5"/><rect x="74" y="30" width="12" height="60" rx="4"/><rect x="364" y="8" width="16" height="104" rx="5"/><rect x="348" y="18" width="14" height="84" rx="5"/><rect x="334" y="30" width="12" height="60" rx="4"/></svg>', 'pl': '<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="13"/></svg>', 'rk': '<svg viewBox="0 0 240 200"><rect x="8" y="8" width="12" height="184" rx="3"/><rect x="220" y="8" width="12" height="184" rx="3"/><rect x="0" y="188" width="36" height="8" rx="3"/><rect x="204" y="188" width="36" height="8" rx="3"/><rect x="20" y="78" width="200" height="8" rx="2"/><rect x="20" y="138" width="200" height="8" rx="2"/><rect x="30" y="52" width="9" height="26" rx="2"/><rect x="39" y="62" width="22" height="6"/><rect x="61" y="52" width="9" height="26" rx="2"/><rect x="78" y="52" width="9" height="26" rx="2"/><rect x="87" y="62" width="22" height="6"/><rect x="109" y="52" width="9" height="26" rx="2"/><rect x="126" y="52" width="9" height="26" rx="2"/><rect x="135" y="62" width="22" height="6"/><rect x="157" y="52" width="9" height="26" rx="2"/><rect x="174" y="52" width="9" height="26" rx="2"/><rect x="183" y="62" width="22" height="6"/><rect x="205" y="52" width="9" height="26" rx="2"/><rect x="30" y="112" width="9" height="26" rx="2"/><rect x="39" y="122" width="22" height="6"/><rect x="61" y="112" width="9" height="26" rx="2"/><rect x="78" y="112" width="9" height="26" rx="2"/><rect x="87" y="122" width="22" height="6"/><rect x="109" y="112" width="9" height="26" rx="2"/><rect x="126" y="112" width="9" height="26" rx="2"/><rect x="135" y="122" width="22" height="6"/><rect x="157" y="112" width="9" height="26" rx="2"/><rect x="174" y="112" width="9" height="26" rx="2"/><rect x="183" y="122" width="22" height="6"/><rect x="205" y="112" width="9" height="26" rx="2"/></svg>'};function L(k){var o='';for(var i=0;i<4;i++)o+='<div class="ly">'+SV[k]+'</div>';return o}sc.innerHTML='<div class="tilt"><div class="world"><div class="floor"></div>'+'<div class="eq d1">'+L("db")+'</div>'+'<div class="eq d2">'+L("db")+'</div>'+'<div class="eq b1">'+L("bb")+'</div>'+'<div class="eq k1">'+L("rk")+'</div>'+'<div class="eq p1">'+L("pl")+'</div>'+'</div></div>';
-document.body.insertBefore(sc,document.body.firstChild);
-var tilt=sc.firstChild,w=tilt.firstChild,step=0,last=null,lastTab=null,ry=0,gy=0,gx=0;
-function key(){var t="";try{t=sessionStorage.getItem("wt-tab")}catch(e){}
-var q=function(id){var e=document.getElementById(id);return e&&e.hidden?"0":"1"};
-return t+"|"+q("wk")+q("wh")+q("st")+q("stMain")+q("bkView")+q("ob")+q("whBody")+q("calView")+"|"+(window.__obs||0)}
-var tk=0;
-function blocks(root,out){out=out||[];if(!root)return out;[].forEach.call(root.children,function(c){if(c.hidden||c.id==="scene")return;if(c.matches("#main,#whBody,#calView,#stMain,#bkView,.obw,.opts"))blocks(c,out);else out.push(c)});return out}
-function flyList(list,dx,dr){var t=++tk;list.forEach(function(c,n){c.style.setProperty("--i",Math.min(n,10));c.style.setProperty("--dx",dx+"px");c.style.setProperty("--dr",dr+"deg");c.classList.remove("in3dc");void c.offsetWidth;c.classList.add("in3dc");c.__fl=t});setTimeout(function(){list.forEach(function(c){if(c.__fl===t)c.classList.remove("in3dc")})},1500)}
-function flyAll(dir){var ob=document.getElementById("ob"),list=[];
-if(ob&&!ob.hidden)list=blocks(ob);
-else{var tp=document.getElementById("top");if(tp)list.push(tp);["wk","wh","st"].forEach(function(id){var e=document.getElementById(id);if(e&&!e.hidden)blocks(e,list)})}
-flyList(list,dir*40,dir*-12)}
-window.__flyList=flyList;window.__blocks=blocks;
-function fire(){var k=key();if(last===null){last=k;try{lastTab=+sessionStorage.getItem("wt-tab")}catch(e){}return}
-if(k===last)return;last=k;var t=0;try{t=+sessionStorage.getItem("wt-tab")}catch(e){}
-var dir=(lastTab!==null&&t!==lastTab)?(t>lastTab?1:-1):1;lastTab=t;step++;
-ry+=dir*42;gy+=dir*96;gx+=dir*-48;
-w.style.setProperty("--ry",(55*Math.sin(ry/50)).toFixed(1)+"deg");if(window.__kick)window.__kick(260);w.style.setProperty("--sp",(ry*2)+"deg");w.style.setProperty("--rx",(step%2?5:-3)+"deg");w.style.setProperty("--tz",(step%2?40:0)+"px");
-w.style.setProperty("--gy",gy+"px");w.style.setProperty("--gx",gx+"px");
-Promise.resolve().then(function(){try{flyAll(dir)}catch(e){}})}
 
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!rm){var tx=0,ty=0,sx=0,px=0,py=0,ox=0,oy=0,raf=0;
-function cl(v,a){return Math.max(-a,Math.min(a,v))}
-function tick(){raf=0;var gx=sx+px+ox,gy=py+oy;tx+=(gx-tx)*.12;ty+=(gy-ty)*.12;tilt.style.transform="rotateX("+tx.toFixed(2)+"deg) rotateY("+ty.toFixed(2)+"deg)";if(Math.abs(gx-tx)>.03||Math.abs(gy-ty)>.03)raf=requestAnimationFrame(tick)}
-function kick(){if(!raf)raf=requestAnimationFrame(tick)}
-addEventListener("scroll",function(){sx=cl(scrollY*.02,22);kick()},{passive:true});
-addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;py=cl((e.clientX/innerWidth-.5)*30,14);px=cl((e.clientY/innerHeight-.5)*-18,9);kick()},{passive:true});
-if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=="function")addEventListener("deviceorientation",function(e){if(e.gamma==null)return;oy=cl(e.gamma*.5,16);ox=cl(((e.beta||55)-55)*.25,10);kick()},{passive:true})}
-window.__fire=fire;var mo=new MutationObserver(function(){fire()});
-["wk","wh","st","stMain","bkView","ob","whBody","calView","main","nav"].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{attributes:true,attributeFilter:["hidden"],childList:id==="nav"})});
-var dwr=document.getElementById("drawer");if(dwr)new MutationObserver(function(){if(dwr.getAttribute("aria-hidden")==="false"){if(window.__kick)window.__kick(180);flyList([].slice.call(dwr.children),-46,16)}}).observe(dwr,{attributes:true,attributeFilter:["aria-hidden"]});
-fire();
-})();
-</script>
-<script>
-(function(){
-var sc=document.getElementById("scene");if(!sc)return;
-var wd=sc.querySelector(".world"),SV=window.__SV||{};
-SV.kb='<svg viewBox="0 0 100 110"><path d="M26 46C24 4 76 4 74 46L63 46C64 18 36 18 37 46Z"/><circle cx="50" cy="74" r="32"/><rect x="30" y="100" width="40" height="8" rx="3"/></svg>';
-SV.tr='<svg viewBox="0 0 120 200"><rect x="56" y="8" width="8" height="178" rx="3"/><rect x="18" y="186" width="84" height="9" rx="3"/><rect x="14" y="44" width="92" height="12" rx="5"/><rect x="20" y="60" width="80" height="12" rx="5"/><rect x="26" y="76" width="68" height="12" rx="5"/><rect x="14" y="110" width="92" height="12" rx="5"/><rect x="22" y="126" width="76" height="12" rx="5"/></svg>';
-function addG(c,k){if(!SV[k]||!wd)return;var d=document.createElement("div");d.className="eq "+c;var h="";for(var i=0;i<4;i++)h+='<div class="ly">'+SV[k]+'</div>';d.innerHTML=h;wd.appendChild(d)}
-addG("d3","db");addG("d4","db");addG("b2","bb");addG("tr","tr");addG("kb1","kb");addG("kb2","kb");addG("p2","pl");addG("p3","pl");
-var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;
-var list=[],dirty=true,raf=0,vel=0,lastY=window.scrollY,pk=0,lastK=0,mv=0;function setAng(){var st=sc.style;st.setProperty("--ang",(62*Math.sin(mv/75)).toFixed(1)+"deg");st.setProperty("--angx",(24*Math.sin(mv/105+1)).toFixed(1)+"deg");st.setProperty("--angz",(18*Math.sin(mv/90+2)).toFixed(1)+"deg");st.setProperty("--dxs",(46*Math.sin(mv/120)).toFixed(1)+"px")}window.__kick=function(a){mv+=a;setAng()};setAng();
-function collect(){list=[].slice.call(document.querySelectorAll(".hd,.ex,.card"));dirty=false}
-function apply(){raf=0;if(dirty)collect();var h=innerHeight/2,rs=[],i,r,e;
-for(i=0;i<list.length;i++)rs.push(list[i].getBoundingClientRect());
-var vt=Math.max(-9,Math.min(9,vel*.5));
-for(i=0;i<list.length;i++){r=rs[i];e=list[i];if(!r.height)continue;
-var d=Math.max(-1.3,Math.min(1.3,((r.top+r.height/2)-h)/h));
-var t="perspective(900px) translateZ("+(-Math.abs(d)*46).toFixed(1)+"px) rotateX("+(d*11+vt).toFixed(2)+"deg)";
-e.style.transform=t;e.style.setProperty("--cf",t)}
-sc.style.setProperty("--scy",Math.sin(window.scrollY/420).toFixed(3)+"px");
-vel*=.86;if(Math.abs(vel)>.25)raf=requestAnimationFrame(apply)}
-function req(){if(!raf)raf=requestAnimationFrame(apply)}
-addEventListener("scroll",function(){var y=window.scrollY;vel=Math.max(-40,Math.min(40,y-lastY));mv+=Math.abs(y-lastY)*1.2;lastY=y;setAng();req()},{passive:true});
-addEventListener("resize",req);
-function pulse(a){var n=performance.now();if(n-lastK<90)return;lastK=n;mv+=a*9;setAng();sc.classList.remove("bump");void sc.offsetWidth;sc.classList.add("bump")}
-addEventListener("pointerdown",function(){pulse(16)},{passive:true,capture:true});
-addEventListener("input",function(){pulse(8)},{passive:true,capture:true});
-var mo=new MutationObserver(function(){dirty=true;req()});
-["main","wh"].forEach(function(id){var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,subtree:id==="wh"})});
-var ob2=document.getElementById("ob");if(ob2)ob2.addEventListener("scroll",function(){var y=ob2.scrollTop;vel=Math.max(-40,Math.min(40,y-lastY));mv+=Math.abs(y-lastY)*1.2;lastY=y;setAng();req()},{passive:true});
-["ob","st","stMain","bkView","wk","wh","whBody","calView"].forEach(function(id){var e=document.getElementById(id);if(e)new MutationObserver(function(){dirty=true;req()}).observe(e,{attributes:true,attributeFilter:["hidden"],childList:id==="ob"})});
-req();
-})();
-</script>
+
 <script>
 (function(){
 var busy=false;
@@ -1619,9 +1570,18 @@ $("bkImpCode").onclick=function(){var t=$("bkCode").value.trim();if(!t){say("Pas
 .fe{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fe span{flex:1;min-width:0}.fe small,.fo small{display:block;color:var(--mut);font-size:12px}
 .fo{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;cursor:pointer;min-height:44px}
 .mk{font-weight:600;color:var(--mut);font-size:13px;margin-left:6px}.stchip{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-.stchip[hidden]{display:none}.stchip b{font-size:16px}.stchip small{color:var(--mut);font-size:12px}
+.stchip[hidden]{display:none}
+#tdy{display:flex;align-items:stretch;gap:6px;margin:0 0 12px}#tdy[hidden]{display:none}
+#tdy button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;cursor:pointer}
+#tdy b{font-size:17px;line-height:1.2;white-space:nowrap}#tdy small{color:var(--mut);font-size:11.5px;white-space:nowrap}
+#wtPop{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:65;max-width:340px;margin:0 auto;padding:12px;border-radius:18px;background:#1c1630;border:1px solid hsl(var(--h) 85% 80% / .4);box-shadow:0 14px 34px -8px rgba(0,0,0,.85);color:var(--ink)}
+#wtPop b{display:block;margin-bottom:8px;font-size:14px}#wtPop .wr{display:flex;align-items:center;gap:8px}#wtPop input{flex:1;min-width:0;width:auto;margin:0;padding:8px 10px;font-size:15px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink)}#wtPop .mini{margin:0}#wtPop small{display:block;color:#ffb454;font-size:12px}
+.due{display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#ffb454;vertical-align:middle}.stchip b{font-size:16px}.stchip small{color:var(--mut);font-size:12px}
 .stn{font-size:13px;color:var(--mut);margin:8px 0}.stn.er{color:#ff8a8a}
-.stb{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.stbx{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.stbx:empty{display:none}
+.wsw{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:8px 0;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:hsl(var(--h) 45% 12%);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.wsw i{position:relative;flex:0 0 auto;width:52px;height:30px;border-radius:30px;background:hsl(var(--h) 55% 30%)}.wsw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.wsw[aria-checked="true"]{background:hsl(var(--h) 60% 40% / .38);border-color:var(--a)}.wsw[aria-checked="true"] i{background:var(--a)}.wsw[aria-checked="true"] i::after{left:25px}.g4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
 .rb{display:flex;gap:6px;height:96px}.rb div{flex:1;text-align:center;font-size:11px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end}.rb i{display:block;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:2px}
 </style>
 <script>
@@ -1686,13 +1646,40 @@ var f={n:nm.value.trim()||"Quick add",s:"1 serving",k:k,p:pp,c:cc,f:ff};if(sc.fi
 var sm=F.sm||[];if(sm.length){var sd2=el("details","","<summary>My meals</summary>");sm.forEach(function(s2){var b=el("button","fo","<span>"+X(s2.n)+"<small>"+rd(s2.i.reduce(function(a,e){return a+e.k*e.q},0))+" kcal, "+s2.i.length+" items</small></span>");b.onclick=function(){s2.i.forEach(function(e){(F.log[d]=F.log[d]||[]).push(Object.assign({},e,{m:m}))});sv();V.a=null;R()};sd2.appendChild(b)});p.appendChild(sd2)}
 var cl=el("button","btn","Close");cl.style.marginTop="8px";cl.onclick=function(){if(cl0)cl0();V.a=null;R()};p.appendChild(cl);box.appendChild(p);find()}
 function rowAdd(c,ph,ph2,fn){var r=el("div","row"),a=el("input"),b=el("input"),bt=el("button","mini","Add");a.type="text";a.placeholder=ph;a.setAttribute("aria-label",ph);a.style.cssText="flex:1;margin:0";b.type="number";b.inputMode="decimal";b.min="0";b.placeholder=ph2;b.setAttribute("aria-label",ph2);bt.onclick=function(){if(num(b.value)){fn(a.value.trim(),num(b.value))}};r.appendChild(a);r.appendChild(b);r.appendChild(bt);c.appendChild(r)}
-window.FD={autoEx:function(m){var ch=0,no=F.noauto||{};Object.keys(F.ex).concat(Object.keys(m)).forEach(function(d){if(no[d])return;var a=F.ex[d]||[],keep=a.filter(function(e){return!e.auto}),cur=a.filter(function(e){return e.auto})[0],nw=m[d];
+function todayEx(main){var d=ds(new Date()),b=burn(d);
+var xc=el("div","card fx","<h3>Extra exercise<span class='mk'>"+rd(b)+" kcal burned</span></h3>");(F.ex[d]||[]).forEach(function(e,i){var r=el("div","fe","<span>"+X(e.n)+"</span><b>"+rd(e.k)+"</b>"),rm=el("button","mini","\u00D7");rm.setAttribute("aria-label","Remove "+e.n);rm.onclick=function(){if(F.ex[d][i]&&F.ex[d][i].auto)(F.noauto=F.noauto||{})[d]=1;if(F.ex[d][i]&&F.ex[d][i].steps)(F.nosteps=F.nosteps||{})[d]=1;F.ex[d].splice(i,1);sv();R()};r.appendChild(rm);xc.appendChild(r)});
+rowAdd(xc,"e.g. Walk 30 min","kcal",function(nm,k){(F.ex[d]=F.ex[d]||[]).push({n:nm||"Exercise",k:k});sv();R()});xc.id="exCard";main.appendChild(xc);
+}
+function dueDays(){var k=Object.keys(F.w).sort().pop();if(!k)return -1;var a=k.split("-"),n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(+a[0],a[1]-1,+a[2]))/864e5)}
+function isDue(){var n=dueDays();return !!(window.S&&S.plan)&&(n<0||n>=3)}
+function dueMark(){var on=isDue();["#menu",'.mi[data-v="ab"]'].forEach(function(q){var e=document.querySelector(q);if(!e)return;var m=e.querySelector(".due");if(on&&!m)e.appendChild(el("i","due"));else if(!on&&m)m.remove()})}
+function weightCard(box){var T=ds(new Date()),n=dueDays(),wd=el("input");wd.type="date";wd.value=T;wd.max=T;wd.setAttribute("aria-label","Date of this weight");
+var wc=el("div","card fx","<h3>Weight log</h3>"),ks=Object.keys(F.w).sort().slice(-30);
+if(ks.length){var v=ks.map(function(k){return F.w[k]}),lt=v[v.length-1];wc.appendChild(el("p","","<b>"+lt+" kg</b> on "+ks[ks.length-1]+(ks.length>1?" ("+(lt>=v[0]?"+":"")+r1(lt-v[0])+" kg since "+ks[0]+")":"")));
+if(ks.length>1){var mn=Math.min.apply(0,v),sp=(Math.max.apply(0,v)-mn)||1;wc.appendChild(el("div","","<svg viewBox='0 0 300 60' width='100%' height='70' role='img' aria-label='Weight trend'><polyline points='"+v.map(function(y,i){return(i*300/(v.length-1)).toFixed(1)+","+(57-(y-mn)/sp*54).toFixed(1)}).join(" ")+"' fill='none' stroke='var(--a)' stroke-width='2.5' stroke-linejoin='round'/></svg>"))}}
+var wr=el("div","row","<input type='number' inputmode='decimal' min='0' step='0.1' placeholder='kg' aria-label='Weight in kg'>"),wb=el("button","mini","Log weight");wb.onclick=function(){var x=num(wr.querySelector("input[type=number]").value),d=wd.value||T;if(x&&d<=T){var lk=Object.keys(F.w).sort().pop();F.w[d]=x;sv();if(window.AB&&(!lk||d>=lk))AB.syncWeight(x);if(window.AB)AB.render();dueMark()}};wr.insertBefore(wd,wr.firstChild.nextSibling);wr.appendChild(wb);wc.appendChild(wr);wc.id="wtCard";box.appendChild(wc);
+var rm=el("p","",isDue()?"\u23F0 <b>Time to log your weight.</b> "+(n<0?"No weight logged yet.":"Last entry was "+n+" days ago."):"\u2705 Next reminder in "+(3-n)+(3-n==1?" day":" days")+". Log your weight every 3 days.");rm.setAttribute("role","status");box.querySelector("#wtCard").insertBefore(rm,box.querySelector("#wtCard").children[1]||null)}
+function paintToday(){var e=document.getElementById("tdy");if(!e)return;dueMark();if(!(window.S&&S.plan)){e.hidden=true;return}
+var d=ds(new Date()),walk=!F.walkOff,n=Math.round(+((F.steps||{})[d])||0),it=[["\uD83C\uDF7D\uFE0F",rd(tot(d).k),"kcal eaten",function(){V.d=d;go(7)}],["\uD83D\uDD25",rd(burn(d)),"kcal burned",function(){var c=document.getElementById("exCard");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})}]];
+if(walk)it.push(["\uD83D\uDC63",n,"steps",function(){var m=document.querySelector('.mi[data-v="wh"]');if(m)m.click();var t=document.getElementById("tabSteps");if(t)t.click()}]);
+e.hidden=false;e.innerHTML="";it.forEach(function(x){var b=el("button","","<b><span aria-hidden='true'>"+x[0]+"</span> "+x[1].toLocaleString("en-US")+"</b><small>"+x[2]+"</small>");b.type="button";b.onclick=x[3];e.appendChild(b)})}
+function daysSince(k){var a=k.split("-"),n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(+a[0],a[1]-1,+a[2]))/864e5)}
+function wtPop(){var T=ds(new Date());if(!isDue()||(F.wskip&&daysSince(F.wskip)<3)||document.getElementById("wtPop"))return;
+var ob=document.getElementById("ob");if((ob&&!ob.hidden)||document.querySelector("#tour.on,#wkdone"))return;
+var o=el("div","",'<b>\u23F0 Time to log your weight</b><div class="wr"><input type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="kg" aria-label="Weight in kg"><button type="button" class="mini">Log</button><button type="button" class="mini">Skip</button></div><small role="alert"></small>');
+o.id="wtPop";o.setAttribute("role","dialog");o.setAttribute("aria-label","Weight reminder");
+var i=o.querySelector("input"),bs=o.querySelectorAll("button");
+bs[0].onclick=function(){var x=num(i.value);if(!(x>=30&&x<=250)){o.querySelector("small").textContent="Enter a weight from 30 to 250 kg.";return}F.w[T]=x;sv();o.remove();if(window.AB){AB.syncWeight(x);if(!document.getElementById("ab").hidden)AB.render()}dueMark()};
+bs[1].onclick=function(){F.wskip=T;sv();o.remove()};
+document.body.appendChild(o)}
+setTimeout(wtPop,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden)wtPop()});
+window.FD={todayEx:todayEx,weightCard:weightCard,paintToday:paintToday,autoEx:function(m){var ch=0,no=F.noauto||{};Object.keys(F.ex).concat(Object.keys(m)).forEach(function(d){if(no[d])return;var a=F.ex[d]||[],keep=a.filter(function(e){return!e.auto}),cur=a.filter(function(e){return e.auto})[0],nw=m[d];
 if((!cur&&!nw)||(cur&&nw&&cur.k===nw.k&&cur.n===nw.n))return;ch=1;if(nw)keep.unshift({n:nw.n,k:nw.k,auto:1});if(keep.length)F.ex[d]=keep;else delete F.ex[d]});if(ch)sv()},data:function(){return F},save:function(){sv()},open:function(d){V.d=d;V.a=null},setWeight:function(x){F.w[ds(new Date())]=x;sv()},view:function(main){
 var T=ds(new Date()),d=V.d||(V.d=T),t=tot(d),b=burn(d),g={k:goal(0),p:goal(1),f:goal(2),c:goal(3)},left=g.k-t.k+b,es=F.log[d]=F.log[d]||[];
 function sd(x){V.d=x||T;V.a=null;R()}
 var c=el("div","card fx","<h3>Food diary</h3>"),n=el("div","row dn"),pv=el("button","mini","\u2039"),nx=el("button","mini","\u203A"),di=el("input"),td=el("button","mini","Today");di.type="date";di.value=d;di.setAttribute("aria-label","Diary date");pv.setAttribute("aria-label","Previous day");nx.setAttribute("aria-label","Next day");
 pv.onclick=function(){sd(ad(d,-1))};nx.onclick=function(){sd(ad(d,1))};td.onclick=function(){sd(T)};di.onchange=function(){if(di.value)sd(di.value)};[pv,di,nx,td].forEach(function(x){n.appendChild(x)});c.appendChild(n);
-c.appendChild(el("div","tg","<div><b>"+rd(t.k)+"</b><span>eaten</span></div><div><b>"+rd(b)+"</b><span>exercise</span></div>"+(g.k?"<div><b>"+rd(g.k)+"</b><span>goal</span></div><div><b>"+Math.abs(rd(left))+"</b><span>"+(left<0?"over":"left")+"</span></div>":"")));
+c.appendChild(el("div","tg","<div><b>"+rd(t.k)+"</b><span>eaten</span></div>"+(g.k?"<div><b>"+rd(g.k)+"</b><span>goal</span></div><div><b>"+Math.abs(rd(left))+"</b><span>"+(left<0?"over":"left")+"</span></div>":"")));
 [["Protein","p"],["Carbs","c"],["Fat","f"]].forEach(function(x){var z=x[1];c.appendChild(el("div","fb",x[0]+": <b>"+rd(t[z])+"</b>"+(g[z]?" of "+g[z]:"")+" g<i><em style='width:"+(g[z]?Math.min(100,t[z]/g[z]*100):0)+"%'></em></i>"))});
 if(window.S&&S.profile&&S.plan){var P1=mk(Object.assign({},S.profile,{kcal:0})),ed=el("details","","<summary>"+(S.profile.nocal?"Calorie limit: off. Tap to turn on":"Daily calorie limit: "+rd(g.k)+" kcal. Tap to change")+"</summary><p><small>This is how much food you aim to eat each day. Recommended for you: <b>"+P1.rk+" kcal</b>, based on your age, gender, height, weight, goal and training days. Lower it to lose fat faster or raise it to gain. Your protein, carbs and fat goals change with it.</small></p><p><small>Type your daily limit (kcal):</small></p>"),er=el("div","row"),ki=el("input"),sb2=el("button","mini","Save my limit"),rb=el("button","mini","Use recommended"),em=el("small");
 ki.type="number";ki.inputMode="numeric";ki.min="800";ki.max="6000";ki.step="50";ki.value=g.k;ki.setAttribute("aria-label","Calorie limit");
@@ -1708,13 +1695,6 @@ b1.onclick=function(){var nn=sn.value.trim();if(!nn)return;F.sm=(F.sm||[]).filte
 b2.onclick=function(){var nn=sn.value.trim(),dv=Math.max(1,num(ss.value)||1),k=0,pp=0,cc=0,ff=0;if(!nn)return;L.forEach(function(x){var e=x[0];k+=e.k*e.q;pp+=e.p*e.q;cc+=e.c*e.q;ff+=e.f*e.q});var rf={n:nn,s:"1 serving of recipe",k:k/dv,p:pp/dv,c:cc/dv,f:ff/dv};F.cus=[rf].concat(F.cus.filter(function(z){return z.n!==nn}));sv();R()};
 [sn,ss,b1,b2].forEach(function(x){sr.appendChild(x)});mc.appendChild(sr)}
 if(V.a===m)panel(mc,m,d);else{var ab=el("button","btn","+ Add food");ab.style.marginTop="8px";ab.onclick=function(){V.a=m;R()};mc.appendChild(ab)}main.appendChild(mc)});
-if(window.ST)ST.card(main,d);
-var xc=el("div","card fx","<h3>Exercise<span class='mk'>"+rd(b)+" kcal burned</span></h3>");(F.ex[d]||[]).forEach(function(e,i){var r=el("div","fe","<span>"+X(e.n)+"</span><b>"+rd(e.k)+"</b>"),rm=el("button","mini","\u00D7");rm.setAttribute("aria-label","Remove "+e.n);rm.onclick=function(){if(F.ex[d][i]&&F.ex[d][i].auto)(F.noauto=F.noauto||{})[d]=1;if(F.ex[d][i]&&F.ex[d][i].steps)(F.nosteps=F.nosteps||{})[d]=1;F.ex[d].splice(i,1);sv();R()};r.appendChild(rm);xc.appendChild(r)});
-rowAdd(xc,"e.g. Walk 30 min","kcal",function(nm,k){(F.ex[d]=F.ex[d]||[]).push({n:nm||"Exercise",k:k});sv();R()});main.appendChild(xc);
-var wc=el("div","card fx","<h3>Weight</h3>"),ks=Object.keys(F.w).sort().slice(-30);
-if(ks.length){var v=ks.map(function(k){return F.w[k]}),lt=v[v.length-1];wc.appendChild(el("p","","<b>"+lt+" kg</b> on "+ks[ks.length-1]+(ks.length>1?" ("+(lt>=v[0]?"+":"")+r1(lt-v[0])+" kg since "+ks[0]+")":"")));
-if(ks.length>1){var mn=Math.min.apply(0,v),sp=(Math.max.apply(0,v)-mn)||1;wc.appendChild(el("div","","<svg viewBox='0 0 300 60' width='100%' height='70' role='img' aria-label='Weight trend'><polyline points='"+v.map(function(y,i){return(i*300/(v.length-1)).toFixed(1)+","+(57-(y-mn)/sp*54).toFixed(1)}).join(" ")+"' fill='none' stroke='var(--a)' stroke-width='2.5' stroke-linejoin='round'/></svg>"))}}
-var wr=el("div","row","<input type='number' inputmode='decimal' min='0' step='0.1' placeholder='kg' aria-label='Weight in kg'>"),wb=el("button","mini","Log for "+d);wb.onclick=function(){var x=num(wr.firstChild.value);if(x){var lk=Object.keys(F.w).sort().pop();F.w[d]=x;sv();if(window.AB&&(!lk||d>=lk))AB.syncWeight(x);R()}};wr.appendChild(wb);wc.appendChild(wr);main.appendChild(wc);
 var rc=el("div","card fx","<h3>Last 7 days</h3>"),days=[],mx=g.k||1,lg=0,ts={k:0,p:0,c:0,f:0};for(var i=6;i>=0;i--){var dd=ad(T,-i),tt=tot(dd);days.push([dd,tt.k]);mx=Math.max(mx,tt.k);if(tt.k>0){lg++;ts.k+=tt.k;ts.p+=tt.p;ts.c+=tt.c;ts.f+=tt.f}}
 rc.appendChild(el("div","rb",days.map(function(x){return"<div><span>"+rd(x[1])+"</span><i style='height:"+rd(x[1]/mx*70)+"px'></i>"+x[0].slice(8)+"</div>"}).join("")));
 rc.appendChild(el("p","",lg?"Average on logged days: <b>"+rd(ts.k/lg)+" kcal</b>, <b>"+rd(ts.p/lg)+" g</b> protein, <b>"+rd(ts.c/lg)+" g</b> carbs, <b>"+rd(ts.f/lg)+" g</b> fat.":"Log food to see your weekly summary."));main.appendChild(rc);
@@ -1769,12 +1749,12 @@ function view(){
    +'<div class="sumrow"><b>Asian cutoffs</b><span>'+asian(b)+' (overweight from 23, obese from 25)</span></div>'
    +'<div class="sumrow"><b>Healthy weight for '+f0(h)+' cm</b><span>'+f1(lo)+' to '+f1(hi)+' kg</span></div>'
    +'<div class="sumrow"><b>Healthy range, Asian cutoffs</b><span>'+f1(lo)+' to '+f1(22.9*h*h/1e4)+' kg</span></div>'
-   +(p.gw&&(p.goal=="lean"||p.goal=="loss")?'<div class="sumrow"><b>Goal weight</b><span>'+f1(p.gw)+' kg ('+(w>p.gw?f1(w-p.gw)+' kg to go':'reached')+')</span></div>':"")
+   +(p.gw&&dirOf(p)!="keep"?'<div class="sumrow"><b>Goal weight</b><span>'+f1(p.gw)+' kg ('+((dirOf(p)=="up"?p.gw-w:w-p.gw)>0?f1(Math.abs(w-p.gw))+' kg to go':'reached')+')</span></div>':"")
    +'<p class="abn">BMI is weight divided by height squared. It cannot tell muscle from fat, so a muscular person can read as overweight. '+(age<20?'<b>Under 20, BMI is judged on age and sex growth charts, so treat this label as a rough guide and ask a doctor.</b> ':"")+'South Asians carry more body fat at the same BMI, which is why the Asian cutoffs are shown.</p></div>';
   /* stats */
   var tiles=tile(f0(rmr),"BMR, kcal at rest")+tile(td?f0(td):"-","maintenance, kcal / day")+(kc?tile(f0(kc),"your calorie limit"):tile("Off","calorie limit"))+tile(esc(tgOf("protein")||"-"),"protein / day")+tile(f1(bf)+"%","body fat, "+bfc(sx,bf).toLowerCase())+tile(mhr,"max heart rate, bpm")+(wg?tile(wg+" glasses","water / day, "+f1(wg*.25)+" L"):"");
   var wh="";if(+p.waist>0)(function(){var r=p.waist/h;wh='<div class="sumrow"><b>Waist to height</b><span>'+r.toFixed(2)+' ('+(r<.4?"low":r<.5?"healthy, under 0.5":r<.6?"raised, keep it under 0.5":"high, speak to a doctor")+')</span></div>'})();
-  var ttg="";if(kc&&(p.goal=="lean"||p.goal=="loss")&&+p.gw>0&&+p.gw<w){try{var r=HM.sim(M,kc,+p.gw,3650,false);if(r)ttg='<div class="sumrow"><b>Time to goal weight</b><span>about '+Math.max(1,Math.round(r.days/7))+' weeks at '+f0(kc)+' kcal</span></div>'}catch(e){}}
+  var ttg="";if(kc&&dirOf(p)!="keep"&&+p.gw>0&&(dirOf(p)=="up"?+p.gw>w:+p.gw<w)){try{var r=HM.sim(M,kc,+p.gw,3650,false);if(r)ttg='<div class="sumrow"><b>Time to goal weight</b><span>about '+Math.max(1,Math.round(r.days/7))+' weeks at '+f0(kc)+' kcal</span></div>'}catch(e){}}
   h2+='<div class="card"><h3>Your numbers</h3><div class="tg ab3">'+tiles+'</div>'+wh+ttg+'<p class="abn">Estimates from Mifflin-St Jeor (BMR), your activity level (maintenance), a BMI based body fat formula and 208 minus 0.7 x age (max heart rate). A waist under half your height is a good target.'+(+p.waist>0?"":" Add your waist below to see your waist to height ratio.")+'</p></div>';
   /* summary list */
   h2+='<div class="card"><h3>Everything about you</h3>'+[["Name",nm||"-"],["Age",age+" years"],["Gender",SL[sx]],["Height",f0(h)+" cm"],["Weight",f1(w)+" kg ("+f0(w*2.2046)+" lb)"],["Goal",(GL[p.goal]||"")+(p.focus?", "+FL[p.focus]:"")],["Experience",EL[p.exp]],["Training",p.days+" days a week, "+(QL[p.eq]||"bodyweight")],["Activity",palLabel(+p.pal)],["Food",DL[p.diet]],["Calories",p.nocal?"Not tracking":(p.kcal>=800?f0(p.kcal)+" kcal (your own)":f0(kc)+" kcal (recommended)")]].map(function(r){return'<div class="sumrow"><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join("")+'</div>';
@@ -1784,6 +1764,7 @@ function view(){
    +'<label for="abn1">Name</label><input id="abn1" type="text" maxlength="24" autocapitalize="words" value="'+esc(nm)+'">'
    +'<div class="abg"><div>'+num("aba","Age",age,12,80,1)+'</div><div><label for="abx">Gender</label>'+sel("abx",[["m","Male"],["f","Female"],["x","Other"]],sx)+'</div>'
    +'<div>'+num("abh","Height (cm)",h,120,230,1)+'</div><div>'+num("abw","Weight (kg)",w,30,250,.5)+'</div></div>'
+   +'<label for="abwd">Lose or gain weight?</label>'+sel("abwd",[["down","Lose weight"],["up","Gain weight"],["keep","Stay the same"]],dirOf(p))
    +'<div id="abgw">'+num("abg","Goal weight (kg)",p.gw||"",30,250,.5)+'</div>'
    +num("abwa","Waist, optional (cm)",p.waist||"",40,200,.5,"Measure at the navel")
    +'<label for="abp">How active are you day to day?</label>'+sel("abp",PL,PL.filter(function(x){return x[1]==palLabel(+p.pal)})[0][0])
@@ -1799,8 +1780,9 @@ function view(){
    +'<div class="er" id="aber" role="alert" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="btn go" id="absv">Save changes</button></div></div>';
   h2+='<p class="abn" style="padding:0 6px 12px">Sources: WHO BMI classes, WHO Asia-Pacific BMI cutoffs, Mifflin-St Jeor equation, Tanaka max heart rate. General information, not medical advice.</p>';
   box.innerHTML=h2;pend=0;
-  function tog(){var g=$("abgl").value;$("abgw").style.display=(g=="lean"||g=="loss")?"":"none";$("abfw").style.display=g=="spec"?"":"none";$("abqw").style.display=(g=="spec"&&$("abf").value=="cal")?"none":"";$("abcw").style.display=$("abc").value=="cus"?"":"none"}
-  ["abgl","abf","abc"].forEach(function(i){$(i).onchange=function(){pend=0;$("absv").textContent="Save changes";tog()}});tog();
+  if(window.FD){var wbx=document.createElement("div");box.insertBefore(wbx,box.children[1]||null);FD.weightCard(wbx)}
+  function tog(){var g=$("abgl").value;$("abgw").style.display=$("abwd").value!="keep"?"":"none";$("abfw").style.display=g=="spec"?"":"none";$("abqw").style.display=(g=="spec"&&$("abf").value=="cal")?"none":"";$("abcw").style.display=$("abc").value=="cus"?"":"none"}
+  ["abgl","abf","abc","abwd"].forEach(function(i){$(i).onchange=function(){pend=0;$("absv").textContent="Save changes";tog()}});tog();
   $("absv").onclick=save1;
   function save1(){
     var er=$("aber"),nm2=cleanName($("abn1").value),a=pn("aba"),hh2=pn("abh"),ww=pn("abw"),g=$("abgl").value,gw=pn("abg"),wa=pn("abwa"),km=$("abc").value,kk=pn("abk");
@@ -1809,13 +1791,14 @@ function view(){
     if(!(a>=12&&a<=80))return bad("Age must be between 12 and 80.");
     if(!(hh2>=120&&hh2<=230))return bad("Height must be between 120 and 230 cm.");
     if(!(ww>=30&&ww<=250))return bad("Weight must be between 30 and 250 kg.");
-    if((g=="lean"||g=="loss")){if(!(gw>=30&&gw<=250))return bad("Enter your goal weight in kg.");if(gw>=ww)return bad("Goal weight must be lower than your current weight ("+ww+" kg).")}
+    var wd=$("abwd").value,hasG=wd!="keep"&&$("abg").value!=="";
+    if(hasG){if(!(gw>=30&&gw<=250))return bad("Goal weight must be between 30 and 250 kg.");if(wd=="down"&&gw>=ww)return bad("To lose weight, the goal must be below your current weight ("+ww+" kg).");if(wd=="up"&&gw<=ww)return bad("To gain weight, the goal must be above your current weight ("+ww+" kg).")}
     if($("abwa").value!==""&&!(wa>=40&&wa<=200))return bad("Waist must be between 40 and 200 cm, or leave it empty.");
     if(km=="cus"&&!(kk>=800&&kk<=6000))return bad("Enter calories between 800 and 6,000.");
     var np=JSON.parse(JSON.stringify(p));np.name=nm2;np.age=a;np.h=hh2;np.w=ww;np.sex=$("abx").value;np.pal=+$("abp").value;np.diet=$("abd").value;np.goal=g;np.exp=$("abe").value;np.days=+$("abdy").value;
     if(g=="spec")np.focus=$("abf").value;else delete np.focus;
     if(!(g=="spec"&&np.focus=="cal"))np.eq=$("abq").value;
-    if(g=="lean"||g=="loss")np.gw=gw;
+    np.wd=wd;if(hasG)np.gw=gw;else delete np.gw;
     if($("abwa").value!=="")np.waist=wa;else delete np.waist;
     if(km=="rec"){np.kcal=0;delete np.nocal}else if(km=="cus"){np.kcal=Math.round(kk);delete np.nocal}else{np.nocal=1;np.kcal=p.kcal>=800?p.kcal:0}
     var wk=["goal","focus","exp","days","eq"].some(function(k){return String(p[k]==null?"":p[k])!==String(np[k]==null?"":np[k])});
@@ -1923,13 +1906,13 @@ function view(){
     else if(avgBal<=-250)tips.push(["","A deficit of "+f0(-avgBal)+" kcal a day is steady. At this pace expect roughly "+f1(-avgBal*7/7700)+" kg of fat loss a week."]);
     else if(avgBal<250)tips.push(["","You are eating close to maintenance (about "+sg(avgBal)+" kcal a day vs maintenance)."]);
     else tips.push(["","You are in a surplus of about "+f0(avgBal)+" kcal a day, which would add roughly "+f1(avgBal*7/7700)+" kg a week."]);
-    if(p&&(p.goal=="loss"||p.goal=="lean")&&avgBal>=0)tips.push(["w","Your goal is fat loss, but you are not in a deficit yet. Check portion sizes and whether you log every snack and drink."]);
-    if(p&&p.goal=="bulk"&&avgBal<0)tips.push(["w","Your goal is to build size, but you are in a deficit. Add about 250 kcal a day."])}
+    if(p&&dirOf(p)=="down"&&avgBal>=0)tips.push(["w","Your goal is fat loss, but you are not in a deficit yet. Check portion sizes and whether you log every snack and drink."]);
+    if(p&&dirOf(p)=="up"&&avgBal<0)tips.push(["w","Your goal is to gain, but you are in a deficit. Add about 250 kcal a day."])}
   if(avgK<mn)tips.push(["w","Your average intake is under "+f0(mn)+" kcal a day. Eating this little for long is not recommended. Talk to a doctor or dietitian if it is deliberate."]);
   if(n<nd*.5)tips.push(["","You logged food on "+n+" of "+nd+" days. Log more days and these numbers get more accurate."]);
   var pl2=p&&p.w?p.w*1.4:0;if(pl2&&sumP/n<pl2)tips.push(["w","Protein averages "+f0(sumP/n)+" g, under about "+f0(pl2)+" g (1.4 g per kg). More protein helps keep muscle while you lose fat."]);
   if(wr!=null&&avgBal!=null&&n>=5){var ex=tot/7700/(nd/7);if(wr>ex+.5)tips.push(["","Your weight is going up more than your log predicts. Water, salt and unlogged food can all hide here, so judge by a 2 to 3 week trend."]);else if(wr<ex-.5)tips.push(["","Your weight is dropping faster than your log predicts. You may be logging more than you eat, or losing water."])}
-  if(p&&p.goal&&wr!=null&&(p.goal=="loss"||p.goal=="lean")&&wr<-1)tips.push(["w","Losing over 1 kg a week is fast. If lifts are dropping, add around 150 kcal."]);
+  if(p&&p.goal&&wr!=null&&dirOf(p)=="down"&&wr<-1)tips.push(["w","Losing over 1 kg a week is fast. If lifts are dropping, add around 150 kcal."]);
   if(tips.length)H+='<div class="card"><h3>What this means</h3>'+tips.map(function(t){return'<div class="tip '+t[0]+'">'+esc(t[1])+'</div>'}).join("")+'</div>';
   /* day list */
   var rows=L.slice().reverse();
@@ -1993,6 +1976,14 @@ function ad(d,n){var a=d.split("-");return dstr(new Date(+a[0],+a[1]-1,+a[2]+n))
 function fmt(n){return Math.round(n).toLocaleString("en-US")}
 function D(){return FD.data()}
 function steps(){var F=D();return F.steps||(F.steps={})}
+function off(){return !!D().walkOff}
+function label(){var b=document.getElementById("stWalk");if(b){b.textContent="Walk tracking: "+(off()?"Off":"On");b.setAttribute("aria-pressed",!off())}}
+function setWalk(on){
+ var F=D();
+ if(on){delete F.walkOff;FD.save();st.msg="";st.asked=0;st.denied=0;if(P)pull();else startWeb(function(){repaint(true)})}
+ else{F.walkOff=1;FD.save();st.msg="";st.running=false;web.add=0;if(P)P.stop().catch(function(){});else stopWeb()}
+ label();repaint(true)
+}
 function prof(){var p=(window.S&&S.profile)||{},F=D(),ks=Object.keys(F.w||{}).sort(),w=ks.length?+F.w[ks[ks.length-1]]:0;if(!(w>0))w=+p.w||0;if(!(w>0))w=70;var h=+p.h>0?+p.h:170;return{w:w,h:h}}
 /* stride = 0.415 x height; net walking cost about 0.53 kcal per kg per km */
 function km(n){return n*prof().h*0.415/100000}
@@ -2021,21 +2012,23 @@ function merge(hist){
 
 /* live updates */
 var lastPaint=0;
-function chip(){
- var b=document.getElementById("stp");if(!b)return;
- if(!(window.S&&S.plan)){b.hidden=true;return}
- var n=Math.round(+steps()[today()]||0);
- b.hidden=false;
- b.innerHTML="<span aria-hidden='true'>\uD83D\uDC63</span><b>"+fmt(n)+"</b> steps today"+(st.msg?" <small>"+X(st.msg)+"</small>":"");
-}
+function chip(){if(window.FD&&FD.paintToday)FD.paintToday()}
 function repaint(force){
  chip();
  var c=document.getElementById("stCard");
- if(!c||!c.isConnected||typeof window.render2!=="function")return;
+ if(!c||!c.isConnected||!c.offsetParent)return;
  var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!force)return;
  var now=Date.now();if(!force&&now-lastPaint<5000)return;
- lastPaint=now;window.render2(0)
+ lastPaint=now;draw(c,today());month()
 }
+function month(){
+ var m=document.getElementById("stMonth");if(!m)return;
+ var sx=steps(),T=today(),days=[],mx=1,sum=0,cnt=0,i,d,v;
+ for(i=29;i>=0;i--){d=ad(T,-i);v=Math.round(+sx[d]||0);days.push([d,v]);mx=Math.max(mx,v);if(v){sum+=v;cnt++}}
+ m.innerHTML="<h3>Last 30 days</h3><div style='display:flex;align-items:flex-end;gap:2px;height:90px'>"+days.map(function(x){return"<i title='"+x[0]+": "+fmt(x[1])+"' style='flex:1;min-height:2px;border-radius:2px;background:var(--a);height:"+Math.round(x[1]/mx*90)+"px'></i>"}).join("")+"</div><p>"+(cnt?"Average on counted days: <b>"+fmt(sum/cnt)+"</b> steps. Best: <b>"+fmt(mx)+"</b>.":"No steps counted yet.")+"</p>"
+}
+function view(box){box.innerHTML="";card(box,today());var m=E("div","card fx");m.id="stMonth";box.appendChild(m);month()}
+
 function apply(r){
  if(!r)return 0;
  st.supported=r.supported!==false;st.running=!!r.running;
@@ -2044,10 +2037,11 @@ function apply(r){
 function pull(){
  if(!P)return;
  P.status().then(function(r){
-  st.err=0;var ch=apply(r);
+  st.err=0;if(off()){if(r&&r.running)P.stop().catch(function(){});chip();return}
+  var ch=apply(r);
   if(!st.running&&st.supported&&!st.asked&&(!st.denied||Date.now()-st.denied>60000)){
    st.asked=1;
-   P.start().then(function(r2){st.msg="";apply(r2);repaint(true)}).catch(function(e){st.msg="Allow Physical activity to count steps";st.asked=0;st.denied=Date.now();repaint(true)})
+   P.start().then(function(r2){if(off()){P.stop().catch(function(){});return}st.msg="";apply(r2);repaint(true)}).catch(function(e){st.msg="Allow Physical activity to count steps";st.asked=0;st.denied=Date.now();repaint(true)})
   }else if(ch)repaint(false);else chip()
  }).catch(function(){st.err=1})
 }
@@ -2072,7 +2066,7 @@ function flushWeb(){
  sx[t]=(+sx[t]||0)+web.add;web.add=0;FD.save();sync();repaint(false)
 }
 function startWeb(done){
- function go(){window.addEventListener("devicemotion",onMotion);web.on=true;try{localStorage.setItem(WK,"1")}catch(e){}chip();done&&done()}
+ function go(){if(off()){done&&done();return}window.addEventListener("devicemotion",onMotion);web.on=true;try{localStorage.setItem(WK,"1")}catch(e){}chip();done&&done()}
  if(typeof DeviceMotionEvent==="undefined"){st.msg="This browser has no motion sensor. Type your steps instead.";done&&done();return}
  if(typeof DeviceMotionEvent.requestPermission==="function"){
   DeviceMotionEvent.requestPermission().then(function(r){if(r==="granted")go();else{st.msg="Motion permission was not given.";done&&done()}}).catch(function(){st.msg="Could not use the motion sensor.";done&&done()})
@@ -2080,17 +2074,27 @@ function startWeb(done){
 }
 function stopWeb(){window.removeEventListener("devicemotion",onMotion);web.on=false;try{localStorage.removeItem(WK)}catch(e){}chip()}
 
-/* the Steps card in the Diet tab */
+/* the Steps card in Workout history */
+function sw(){
+ var b=E("button","wsw","<span>Walk tracking: "+(off()?"Off":"On")+"</span><i aria-hidden='true'></i>");
+ b.type="button";b.setAttribute("role","switch");b.setAttribute("aria-checked",!off());b.onclick=function(){setWalk(off())};return b
+}
 function draw(c,d){
  var F=D(),sx=steps(),T=today(),n=Math.round(+sx[d]||0),goal=F.sgoal>0?+F.sgoal:10000,nos=(F.nosteps||{})[d];
  c.innerHTML="";c.dataset.d=d;
+ if(off()){
+  c.appendChild(E("h3","","Steps<span class='mk'>Off</span>"));
+  c.appendChild(E("p","stn","Walk tracking is off, so no steps are being counted."));
+  c.appendChild(sw());return
+ }
  c.appendChild(E("h3","","Steps<span class='mk'>"+fmt(n)+" steps</span>"));
+ c.appendChild(sw());
  c.appendChild(E("div","fb","Goal: <b>"+fmt(n)+"</b> of "+fmt(goal)+" steps<i><em style='width:"+Math.min(100,n/goal*100)+"%'></em></i>"));
- c.appendChild(E("p","",nos?"Steps are left out of your calories for this day.":"About <b>"+(Math.round(km(n)*10)/10)+" km</b>, adds <b>"+fmt(kcalFor(n))+" kcal</b> to Exercise."));
+ c.appendChild(E("p","",nos?"Steps are left out of your calories for this day.":"About <b>"+(Math.round(km(n)*10)/10)+" km</b>, adds <b>"+fmt(kcalFor(n))+" kcal</b> to calories burned."));
  var days=[],mx=goal,i,dd,v;
  for(i=6;i>=0;i--){dd=ad(T,-i);v=Math.round(+sx[dd]||0);days.push([dd,v]);mx=Math.max(mx,v)}
  c.appendChild(E("div","rb",days.map(function(x){return"<div><span>"+(x[1]>=1000?(x[1]/1000).toFixed(1)+"k":x[1])+"</span><i style='height:"+Math.round(x[1]/mx*70)+"px'></i>"+x[0].slice(8)+"</div>"}).join("")));
- var bx=E("div","stb");
+ var bx=E("div","stbx");
  if(nos){var bk=E("button","mini","Count steps in calories");bk.onclick=function(){delete F.nosteps[d];FD.save();sync();repaint(true)};bx.appendChild(bk)}
  if(P){
   if(!st.supported)c.appendChild(E("p","stn","This phone has no step sensor. Type your steps below."));
@@ -2102,7 +2106,7 @@ function draw(c,d){
    var rt=E("button","mini","Allow and count");rt.onclick=function(){st.asked=0;st.denied=0;pull()};bx.appendChild(rt)
   }
  }else c.appendChild(E("p","stn",web.on?"Counting while this page is open. The Android app counts in the background.":"Steps count while this page is open. Install the Android app for background counting."));
- if(bx.childNodes.length)c.appendChild(bx);
+ c.appendChild(bx);
  if(st.msg)c.appendChild(E("p","stn er",X(st.msg)));
  var r=E("div","row","<input type='number' inputmode='numeric' min='0' step='1' placeholder='steps' aria-label='Steps for "+d+"'>"),sbt=E("button","mini","Set for "+d);
  sbt.onclick=function(){var x=Math.round(parseFloat(r.firstChild.value));if(!(x>=0))return;sx[d]=x;(F.smanual=F.smanual||{})[d]=1;if(F.nosteps)delete F.nosteps[d];FD.save();sync();repaint(true)};
@@ -2115,23 +2119,23 @@ function draw(c,d){
 function X(s){return String(s==null?"":s).replace(/[&<>"']/g,function(ch){return"&#"+ch.charCodeAt(0)+";"})}
 function card(main,d){var c=E("div","card fx");c.id="stCard";draw(c,d);main.appendChild(c)}
 
-window.ST={card:card,sync:sync,pull:pull};
+window.ST={view:view,sync:sync,pull:pull};
+var wb=document.getElementById("stWalk");if(wb)wb.onclick=function(){setWalk(off())};label();
 
 /* start up */
 sync();chip();
-var sp=document.getElementById("stp");
-if(sp)sp.onclick=function(){try{go(7)}catch(e){}};
 var mn=document.getElementById("main");
 if(mn&&window.MutationObserver)new MutationObserver(chip).observe(mn,{childList:true});
 if(P){
- try{P.addListener("steps",function(e){if(e&&e.date&&merge((function(o){o[e.date]=e.today;return o})({})))repaint(false);else chip()})}catch(e){}
+ try{P.addListener("steps",function(e){if(e&&e.date&&!off()&&merge((function(o){o[e.date]=e.today;return o})({})))repaint(false);else chip()})}catch(e){}
  pull();
  document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
  window.addEventListener("focus",pull);
  setInterval(function(){if(!document.hidden)pull()},60000)
 }else{
  if(typeof DeviceMotionEvent!=="undefined"){
-  if(typeof DeviceMotionEvent.requestPermission!=="function")startWeb();
+  if(off()){}
+  else if(typeof DeviceMotionEvent.requestPermission!=="function")startWeb();
   else document.addEventListener("click",function f(){document.removeEventListener("click",f);startWeb()})
  }
  setInterval(flushWeb,3000)
@@ -2222,7 +2226,8 @@ return[
 {t:"Workout, Diet and Guide",x:"These three tabs at the top switch between your workouts, your food diary and the Guide. Next we look at the Diet tab.",v:"wk",tab:f,sel:"#nx"},
 {t:"Food diary",x:"This is your food diary. Change the date with the arrows. Set your calorie limit here, or turn calorie tracking off if you do not want to count calories. Copy yesterday's food saves time.",v:"wk",tab:function(){return 7},sel:function(){return card("Food diary")}},
 {t:"Add what you eat",x:"Each meal has an Add food button. Search the food list, type your own food, quick add calories, look a product up online or scan its barcode with your camera. Use minus and plus on an entry to change servings.",sel:function(){return card("Breakfast")}},
-{t:"Exercise and weight",x:"Your tracked workout appears in Exercise as an estimate of calories burned. Add walks or sports yourself. Log your weight in the Weight card and it draws your trend. A new weight also updates About me.",sel:function(){return card("Exercise")||card("Weight")}},
+{t:"Today at a glance",x:"Calories eaten, calories burned and steps for today. Add extra walks or sports in the Extra exercise card below your workout. Log your weight in About me.",v:"wk",tab:f,sel:"#tdy"},
+{t:"Food diary",x:"Back to your food diary for the weekly summary, water and targets.",tab:function(){return 7},sel:function(){return card("Food diary")}},
 {t:"Last 7 days and notes",x:"Last 7 days summarises your week of eating. Notes for this day is a place to write how it went.",sel:function(){return card("Last 7 days")}},
 {t:"Water and targets",x:"Tap a glass for each 250 ml of water you drink. Below it are your daily targets, daily habits and tips for adjusting your plan.",sel:function(){return card("Water")}},
 {t:"The Guide tab",x:"You are here whenever you need help. It explains every part of the app, includes this tour again, and lists the cautions for your plan. Read the cautions before your first session.",tab:function(){return 8},sel:"#main .hd"},

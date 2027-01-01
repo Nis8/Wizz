@@ -1,5 +1,5 @@
 /* Offline shell: cache-first for app files, network-first for the page itself. */
-var CACHE = 'wizz-v29';
+var CACHE = 'wizz-v47';
 var FILES = ['./', 'index.html', 'zxing.min.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo-mark.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

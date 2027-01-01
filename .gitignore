@@ -1,2 +1,5 @@
 node_modules
 android
+
+*.keystore
+keystore-secret.txt
